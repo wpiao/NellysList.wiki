@@ -26,3 +26,7 @@ Cons
 - Difficult to extract and pass only relevant data for larger applications
 
 > "To expand on those new to React who are starting work on an existing project, hooks have the potential to be less overwhelming and jargon-ridden. So, for small to medium-sized apps, new developers would probably fair better blind with hooks than Redux."
+
+## Resources
+- https://www.robinwieruch.de/redux-vs-usereducer
+- https://testdriven.io/blog/react-hooks-advanced/
