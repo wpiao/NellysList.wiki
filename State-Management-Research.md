@@ -1,8 +1,8 @@
 # State Management Research
-- Hooks VS Redux
--- useReducer has its own separate reducer and dispatch function
--- Redux creates ONE global state container with ONE reducer and ONE dispatch function
--- Redux has built-in middleware such as action logging, handling side-effects, async logic
+## Hooks VS Redux
+- useReducer has its own separate reducer and dispatch function
+- Redux creates ONE global state container with ONE reducer and ONE dispatch function
+- Redux has built-in middleware such as action logging, handling side-effects, async logic
 
 ## General use cases
 - Use useState for basic and simple/small size applications.
