@@ -1,4 +1,3 @@
-# State Management Research
 ## Hooks VS Redux
 - useReducer has its own separate reducer and dispatch function
 - Redux creates ONE global state container with ONE reducer and ONE dispatch function
