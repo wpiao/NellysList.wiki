@@ -61,6 +61,9 @@ request(options, function (error, response) {
     }
 }
 ```
+
+(Technically, you can send a GET request as well, but you should not be sending a request body with GET requests, which are necessary to interface with GraphQL. You can, but you shouldn't.)
+
 ## 2) GraphQL Queries
 
 Using a GraphQL client, send queries to `/api/graphql`
@@ -96,7 +99,7 @@ Using a GraphQL client, send queries to `/api/graphql`
 
 ## 2) GraphiQL Queries
 
-Visit the `/api/graphiql` in any browser to interact with the GraphiQL IDE.
+Visit the `/api/graphql` in any browser to interact with the GraphiQL IDE.
 
 If say you wanted to search a particular ad by ID, you'd do the following.
 
