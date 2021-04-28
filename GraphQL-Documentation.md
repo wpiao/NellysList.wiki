@@ -4,7 +4,7 @@ This documentation serves as a short intro to GraphQL and a way of interacting w
 
 In order to get information out of the backend, you may do the following.
 
-## 1) POST - (query ad/ads)
+### 1) POST - (query ad/ads)
 
 **Endpoint**: 
 
@@ -64,7 +64,7 @@ request(options, function (error, response) {
 
 (Technically, you can send a GET request as well, but you should not be sending a request body with GET requests, which are necessary to interface with GraphQL. You can, but you shouldn't.)
 
-## 2) GraphQL - query ads/ad
+### 2) GraphQL - query ads/ad
 
 Using a GraphQL client, send queries to `/api/graphql`
 
@@ -97,7 +97,7 @@ Using a GraphQL client, send queries to `/api/graphql`
 
 ```
 
-## 3) GraphiQL - query ad/ads
+### 3) GraphiQL - query ad/ads
 
 Visit the `/api/graphql` in any browser to interact with the GraphiQL IDE.
 
@@ -115,13 +115,13 @@ To create an ad, same as getting ad information, you can send a POST request or 
 
 In POST, the endpoint and request headers are the same, but your body will be slightly different.
 
-## 1) POST - createAd mutation
+### 1) POST - createAd mutation
 
 ```
 {"query":"mutation {\n  createAd(title: \"glove\", price: 50, description: \"it's a glove\", condition: \"old\", email: \"jim@mailemail.com\", zipCode: \"45392\") {\n    id\n    title\n    description\n    price\n    photo\n    condition\n    email\n    zipCode\n    modifiedDate\n    createdDate\n  }\n}","variables":{}}
 ```
 
-## 2) GraphQL/GraphiQL - createAd mutation
+### 2) GraphQL/GraphiQL - createAd mutation
 
 In a GraphQL request, this is what you'll enter:
 
