@@ -138,6 +138,27 @@ mutation {
 }
 ```
 
+Your sample response should look like this. In the above mutation, we specified that we want every single field back after this operation has been completed, but you can decide to retrieve as many or as few fields as you like.
+
+```
+{
+    "data": {
+        "createAd": {
+            "id": "0f8ea6d9-d901-4798-bf00-6427e3ed9589",
+            "title": "glove",
+            "description": "it's a glove",
+            "price": 50,
+            "photo": null,
+            "condition": "old",
+            "email": "jim@mailemail.com",
+            "zipCode": "45392",
+            "modifiedDate": "2021-04-28 16:44:46",
+            "createdDate": "2021-04-28 16:44:46"
+        }
+    }
+}
+```
+
 # Query Parameters
 The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
 
