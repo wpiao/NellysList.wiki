@@ -110,16 +110,19 @@ Press the "play" button...
 ![](https://i.imgur.com/KYvThEn.png)
 
 # Query Parameters
+The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
 
-| Parameter | Description |
-| --- | --- |
-| id | Unique uuid for the ad |
-| title | Title of the ad |
-| price | Integer price of the item |
-| description | Description of the item |
-| photo | cloudinary URL for the item image |
-| condition | Denotes the state of the item (old/new) |
-| email | Lister email |
-| zipCode | Location of the lister |
-| modifiedDate | The last time in UTC when this listing was modified |
-| createdDate | The time in UTC when this listing was created |
+All of the fields specified are fields that are available in the response data. So while updateAd requires you to put in id, you may request that every field (id, title, price, etc) comes back in the response. 
+
+| Parameter | Description | createAd | updateAd | deleteAd | query Ad |
+| --- | --- | --- | --- | --- | --- |
+| id | Unique uuid for the ad | N/A | Required | Required | Required | 
+| title | Title of the ad | Required| Optional | N/A | N/A |
+| price | Integer price of the item | Optional | Optional | N/A | N/A |
+| description | Description of the item | Required | Optional | N/A | N/A |
+| photo | cloudinary URL for the item image | Optional | Optional | N/A | N/A |
+| condition | Denotes the state of the item (old/new) | Required | Optional | N/A | N/A |
+| email | Lister email | Required | Optional | N/A | N/A |
+| zipCode | Location of the lister | Required | Optional | N/A | N/A |
+| modifiedDate | The last time in UTC when this listing was modified | N/A | N/A | N/A | N/A |
+| createdDate | The time in UTC when this listing was created | N/A | N/A | N/A | N/A |
