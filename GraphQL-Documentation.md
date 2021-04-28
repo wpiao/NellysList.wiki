@@ -1,6 +1,6 @@
 This documentation serves as a short intro to GraphQL and a way of interacting with the Nelly's List backend. 
 
-# Retrieving Information
+# Retrieving Ad Information
 
 In order to get information out of the backend, you may do the following.
 
@@ -108,6 +108,49 @@ If say you wanted to search a particular ad by ID, you'd do the following.
 Press the "play" button...
 
 ![](https://i.imgur.com/KYvThEn.png)
+
+# Creating an Ad
+
+To create an ad, same as getting ad information, you can send a POST request or a GraphQL request.
+
+In POST, the endpoint and request headers are the same, but the body you will use is... 
+
+```
+{
+    query: `mutation {
+  createAd(title: "glove", price: 50, description: "it's a glove", condition: "old", email: "jim@mailemail.com", zipCode: "45392") {
+    id
+    title
+    description
+    price
+    photo
+    condition
+    email
+    zipCode
+    modifiedDate
+    createdDate
+  }
+}`
+```
+
+In a GraphQL request, this is what you'll enter:
+
+```
+mutation {
+  createAd(title: "glove", price: 50, description: "it's a glove", condition: "old", email: "jim@mailemail.com", zipCode: "45392") {
+    id
+    title
+    description
+    price
+    photo
+    condition
+    email
+    zipCode
+    modifiedDate
+    createdDate
+  }
+}
+```
 
 # Query Parameters
 The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
