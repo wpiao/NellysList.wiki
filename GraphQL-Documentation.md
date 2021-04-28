@@ -246,7 +246,27 @@ Deleting an Ad works similarly to the update operation. You provide an id, and i
 
 **Sample Error**
 
-See previous section/mod updating. 
+```
+{
+  "errors": [
+    {
+      "message": "Ad not found, please check ID.",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ],
+      "path": [
+        "deleteAd"
+      ]
+    }
+  ],
+  "data": {
+    "deleteAd": null
+  }
+}
+```
 
 # Query Parameters
 The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
