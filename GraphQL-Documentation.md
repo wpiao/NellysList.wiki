@@ -163,10 +163,74 @@ Your sample response should look like this. In the above mutation, we specified 
 }
 ```
 
+# Updating an Ad
+
+If you have the id for an Ad, then you can update any of the fields that you like. The updateAd mutation takes in required ID and optional any other field (except modifiedDate, createdDate), and will return your updated ad. If the ad was not found, an error response will be sent. 
+
+Sample Query
+
+```
+### 1) POST - createAd mutation
+
+All of the fields specified are fields that are available in the response data. So while updateAd requires you to put in id, you may request that every field (id, title, price, etc) comes back in the response. If any of the optional information was provided and it differs at all from the stored value, the modifiedDate will be updated. 
+
+```
+# this mutation updates the price, and returns all the fields of the ad. 
+
+```
+### 2) GraphQL/GraphiQL - updateAd mutation
+```
+mutation {
+  updateAd(id: "88db285a-69d7-4d8a-9c28-d0472207fce9", price: 10) {
+    id title price description photo condition email zipCode modifiedDate 
+  }
+}
+```
+
+**Sample Response**
+```
+{
+    "data": {
+        "updateAd": {
+            "id": "88db285a-69d7-4d8a-9c28-d0472207fce9",
+            "title": "Banana",
+            "price": 10,
+            "description": "This is a banana",
+            "photo": "http://res.cloudinary.com/drtxi16qr/image/upload/v1619208359/nellys_list/vevkivfjsmamn0shougw.jpg",
+            "condition": "Old",
+            "email": "banana@banana.com",
+            "zipCode": "94112",
+            "modifiedDate": "2021-04-28 20:11:23"
+        }
+    }
+}
+```
+
+**Sample Error**
+```
+{
+    "errors": [
+        {
+            "message": "Ad not found, please check ID.",
+            "locations": [
+                {
+                    "line": 2,
+                    "column": 3
+                }
+            ],
+            "path": [
+                "updateAd"
+            ]
+        }
+    ],
+    "data": {
+        "updateAd": null
+    }
+}
+```
+
 # Query Parameters
 The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
-
-All of the fields specified are fields that are available in the response data. So while updateAd requires you to put in id, you may request that every field (id, title, price, etc) comes back in the response. 
 
 | Parameter | Description | createAd | updateAd | deleteAd | query Ad |
 | --- | --- | --- | --- | --- | --- |
