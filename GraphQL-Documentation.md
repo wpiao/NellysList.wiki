@@ -167,18 +167,18 @@ Your sample response should look like this. In the above mutation, we specified 
 
 If you have the id for an Ad, then you can update any of the fields that you like. The updateAd mutation takes in required ID and optional any other field (except modifiedDate, createdDate), and will return your updated ad. If the ad was not found, an error response will be sent. 
 
-Sample Query
-
-```
 ### 1) POST - createAd mutation
 
 All of the fields specified are fields that are available in the response data. So while updateAd requires you to put in id, you may request that every field (id, title, price, etc) comes back in the response. If any of the optional information was provided and it differs at all from the stored value, the modifiedDate will be updated. 
 
 ```
 # this mutation updates the price, and returns all the fields of the ad. 
+{"query":"mutation {\n  updateAd(id: \"8db285a-69d7-4d8a-9c28-d0472207fce9\", price: 10) {\n    id title price description photo condition email zipCode modifiedDate \n  }\n}\n","variables":{}}
 
 ```
+
 ### 2) GraphQL/GraphiQL - updateAd mutation
+
 ```
 mutation {
   updateAd(id: "88db285a-69d7-4d8a-9c28-d0472207fce9", price: 10) {
@@ -188,6 +188,7 @@ mutation {
 ```
 
 **Sample Response**
+
 ```
 {
     "data": {
@@ -207,6 +208,7 @@ mutation {
 ```
 
 **Sample Error**
+
 ```
 {
     "errors": [
