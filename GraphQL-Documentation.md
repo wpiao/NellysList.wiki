@@ -231,6 +231,23 @@ mutation {
 }
 ```
 
+# Deleting an Ad
+
+Deleting an Ad works similarly to the update operation. You provide an id, and if your request is fulfilled, then you should receive the deleted aid in the response.
+
+*** Sample HTTP request
+
+```mutation {
+  deleteAd(id: "88db285a-69d7-4d8a-9c28-d0472207fce9") {
+    id title price description photo condition email zipCode modifiedDate 
+  }
+}
+```
+
+**Sample Error**
+
+See previous section/mod updating. 
+
 # Query Parameters
 The following table designates which fields can be specified for the requesting operation, EG, when calling the createAd mutation, you need a title, description, email, zipCode, condition, but photo, price are optional, and id is not applicable. 
 
