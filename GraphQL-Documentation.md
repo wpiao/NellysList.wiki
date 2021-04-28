@@ -116,21 +116,7 @@ To create an ad, same as getting ad information, you can send a POST request or 
 In POST, the endpoint and request headers are the same, but the body you will use is... 
 
 ```
-{
-    query: `mutation {
-  createAd(title: "glove", price: 50, description: "it's a glove", condition: "old", email: "jim@mailemail.com", zipCode: "45392") {
-    id
-    title
-    description
-    price
-    photo
-    condition
-    email
-    zipCode
-    modifiedDate
-    createdDate
-  }
-}`
+{"query":"mutation {\n  createAd(title: \"glove\", price: 50, description: \"it's a glove\", condition: \"old\", email: \"jim@mailemail.com\", zipCode: \"45392\") {\n    id\n    title\n    description\n    price\n    photo\n    condition\n    email\n    zipCode\n    modifiedDate\n    createdDate\n  }\n}","variables":{}}
 ```
 
 In a GraphQL request, this is what you'll enter:
