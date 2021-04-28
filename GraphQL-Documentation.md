@@ -167,7 +167,7 @@ Your sample response should look like this. In the above mutation, we specified 
 
 If you have the id for an Ad, then you can update any of the fields that you like. The updateAd mutation takes in required ID and optional any other field (except modifiedDate, createdDate), and will return your updated ad. If the ad was not found, an error response will be sent. 
 
-### 1) POST - createAd mutation
+### 1) POST - updateAd mutation
 
 All of the fields specified are fields that are available in the response data. So while updateAd requires you to put in id, you may request that every field (id, title, price, etc) comes back in the response. If any of the optional information was provided and it differs at all from the stored value, the modifiedDate will be updated. 
 
@@ -235,12 +235,39 @@ mutation {
 
 Deleting an Ad works similarly to the update operation. You provide an id, and if your request is fulfilled, then you should receive the deleted aid in the response.
 
-*** Sample HTTP request
+### 1) POST - deleteAd mutation
 
-```mutation {
+```
+{"query":"mutation {\n  deleteAd(id: \"8db285a-69d7-4d8a-9c28-d0472207fce9\") {\n    id title price description photo condition email zipCode modifiedDate \n  }\n}\n","variables":{}}
+```
+
+### 2) GraphQL/GraphiQL - deleteAd mutation
+
+```
+mutation {
   deleteAd(id: "88db285a-69d7-4d8a-9c28-d0472207fce9") {
     id title price description photo condition email zipCode modifiedDate 
   }
+}
+```
+
+**Sample Response**
+
+```
+{
+    "data": {
+        "deleteAd": {
+            "id": "88db285a-69d7-4d8a-9c28-d0472207fce9",
+            "title": "Banana",
+            "price": 10,
+            "description": "This is a banana",
+            "photo": "http://res.cloudinary.com/drtxi16qr/image/upload/v1619208359/nellys_list/vevkivfjsmamn0shougw.jpg",
+            "condition": "Old",
+            "email": "banana@banana.com",
+            "zipCode": "94112",
+            "modifiedDate": "2021-04-28 20:11:23"
+        }
+    }
 }
 ```
 
